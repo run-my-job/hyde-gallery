@@ -1,14 +1,6 @@
 name: Update README
 
-on:
-  push:
-    branches:
-      - master
-  pull_request:
-    branches:
-      - master
-
-# Top-level permissions to be inherited by all jobs
+on: push
 permissions:
   contents: write
   pull-requests: write
@@ -16,7 +8,7 @@ permissions:
 
 jobs:
   update-readme:
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     # Explicitly set permissions for this job to ensure they're properly inherited
     permissions:
       contents: write
@@ -74,12 +66,14 @@ jobs:
           fi
 
       - name: Generate theme comment
-        if: github.event_name == 'pull_request' && steps.changed_files.outputs.found == 'true'
+        if: github.event_name == 'pull_request' && 
+          steps.changed_files.outputs.found == 'true'
         run: |
           python theme_comment.py
 
       - name: Post comment on PR
-        if: github.event_name == 'pull_request' && steps.changed_files.outputs.found == 'true'
+        if: github.event_name == 'pull_request' && 
+          steps.changed_files.outputs.found == 'true'
         run: |
           # Set the GitHub token for CLI authentication
           echo ${{ secrets.GITHUB_TOKEN }} | gh auth login --with-token
